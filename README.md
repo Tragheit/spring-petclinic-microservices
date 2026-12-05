@@ -22,6 +22,16 @@ and license notices are retained, and every modified file carries a notice descr
 |---|---|---|
 | `baseline-pitest` | Added PIT mutation testing (pitest-maven 1.30.1, pitest-junit5-plugin 1.2.3) | `spring-petclinic-{api-gateway,customers-service,vets-service,visits-service}/pom.xml` |
 | `baseline-pitest` | Added this section | `README.md` |
+| `baseline-pitest` | Vendored the configuration repository (pinned commit) and serve it with the Config Server `native` profile | `config/`, `docker-compose.yml` |
+| `baseline-pitest` | Docker Compose: image prefix `${IMAGE_PREFIX:-springcommunity}`; genai, tracing, admin, Grafana and Prometheus moved to the opt-in `extras` profile | `docker-compose.yml` |
+
+Running the core stack with Docker in this fork:
+
+```bash
+./mvnw clean install -P buildDocker -DskipTests -Ddocker.image.prefix=myprefix
+IMAGE_PREFIX=myprefix docker compose up -d                    # config, discovery, customers, visits, vets, api-gateway
+IMAGE_PREFIX=myprefix docker compose --profile extras up -d   # additionally genai, tracing, admin, grafana, prometheus
+```
 
 ## Starting services locally without Docker
 

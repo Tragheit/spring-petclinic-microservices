@@ -1,7 +1,22 @@
+# Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices)
+# for a master's thesis on AI in software testing (WWSI). Original work: Spring PetClinic Microservices,
+# licensed under the Apache License, Version 2.0. Changes:
+#  - image names use ${IMAGE_PREFIX:-springcommunity}, so images built from different branches can coexist
+#    (build with: ./mvnw clean install -P buildDocker -Ddocker.image.prefix=<prefix>);
+#  - config-server serves the vendored ./config directory (Spring Cloud Config "native" profile)
+#    instead of pulling https://github.com/spring-petclinic/spring-petclinic-microservices-config;
+#  - genai-service, tracing-server, admin-server, grafana-server and prometheus-server moved to the
+#    opt-in "extras" profile (docker compose --profile extras up); the default stack is the core services;
+#  - OpenAI/Azure variables default to empty, so compose does not warn when they are unset.
 services:
   config-server:
-    image: springcommunity/spring-petclinic-config-server
+    image: ${IMAGE_PREFIX:-springcommunity}/spring-petclinic-config-server
     container_name: config-server
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker,native
+      - SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS=file:/config/
+    volumes:
+      - ./config:/config:ro
     deploy:
       resources:
         limits:
@@ -15,7 +30,7 @@ services:
      - 8888:8888
 
   discovery-server:
-    image: springcommunity/spring-petclinic-discovery-server
+    image: ${IMAGE_PREFIX:-springcommunity}/spring-petclinic-discovery-server
     container_name: discovery-server
     deploy:
       resources:
@@ -33,7 +48,7 @@ services:
      - 8761:8761
 
   customers-service:
-    image: springcommunity/spring-petclinic-customers-service
+    image: ${IMAGE_PREFIX:-springcommunity}/spring-petclinic-customers-service
     container_name: customers-service
     deploy:
       resources:
@@ -48,7 +63,7 @@ services:
     - 8081:8081
 
   visits-service:
-    image: springcommunity/spring-petclinic-visits-service
+    image: ${IMAGE_PREFIX:-springcommunity}/spring-petclinic-visits-service
     container_name: visits-service
     deploy:
       resources:
@@ -63,7 +78,7 @@ services:
      - 8082:8082
 
   vets-service:
-    image: springcommunity/spring-petclinic-vets-service
+    image: ${IMAGE_PREFIX:-springcommunity}/spring-petclinic-vets-service
     container_name: vets-service
     deploy:
       resources:
@@ -79,12 +94,13 @@ services:
 
 
   genai-service:
-    image: springcommunity/spring-petclinic-genai-service
+    image: ${IMAGE_PREFIX:-springcommunity}/spring-petclinic-genai-service
     container_name: genai-service
+    profiles: ["extras"]
     environment:
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - AZURE_OPENAI_KEY=${AZURE_OPENAI_KEY}
-      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - AZURE_OPENAI_KEY=${AZURE_OPENAI_KEY:-}
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT:-}
     deploy:
       resources:
         limits:
@@ -99,7 +115,7 @@ services:
 
 
   api-gateway:
-    image: springcommunity/spring-petclinic-api-gateway
+    image: ${IMAGE_PREFIX:-springcommunity}/spring-petclinic-api-gateway
     container_name: api-gateway
     deploy:
       resources:
@@ -116,6 +132,7 @@ services:
   tracing-server:
     image: openzipkin/zipkin
     container_name: tracing-server
+    profiles: ["extras"]
     deploy:
       resources:
         limits:
@@ -124,8 +141,9 @@ services:
      - 9411:9411
 
   admin-server:
-    image: springcommunity/spring-petclinic-admin-server
+    image: ${IMAGE_PREFIX:-springcommunity}/spring-petclinic-admin-server
     container_name: admin-server
+    profiles: ["extras"]
     deploy:
       resources:
         limits:
@@ -143,6 +161,7 @@ services:
   grafana-server:
     build: ./docker/grafana
     container_name: grafana-server
+    profiles: ["extras"]
     deploy:
       resources:
         limits:
@@ -153,6 +172,7 @@ services:
   prometheus-server:
     build: ./docker/prometheus
     container_name: prometheus-server
+    profiles: ["extras"]
     deploy:
       resources:
         limits:
