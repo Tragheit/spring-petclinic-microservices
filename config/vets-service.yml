@@ -1,6 +1,6 @@
 # Copied from https://github.com/spring-petclinic/spring-petclinic-microservices-config
 # at commit 323993ce2519c6d02df63e08bf4458d123d3b611, licensed under the Apache License, Version 2.0.
-# Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices):
+# Modified 2026-12-05 by Robert Lewandowski (fork: github.com/Tragheit/spring-petclinic-microservices):
 # vendored into this repository and served by config-server with the "native" profile
 # (see config/README.md); this header added and any UTF-8 BOM removed. Settings unchanged.
 vets:
