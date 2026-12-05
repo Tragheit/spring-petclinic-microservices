@@ -1,7 +1,16 @@
+/*
+ * Part of Spring PetClinic Microservices, licensed under the Apache License, Version 2.0.
+ * Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
+ * thesis on AI in software testing (WWSI): UI refresh (spacing, icon, data-testid). Messages unchanged.
+ */
 import { computed } from 'vue';
 
 export const LoadingSpinner = {
-    template: '<div class="text-center" role="status"><span class="spinner-border" aria-hidden="true"></span><span class="visually-hidden">Loading...</span></div>'
+    template: `
+        <div class="text-center py-5" role="status" data-testid="loading">
+            <span class="spinner-border text-primary" aria-hidden="true"></span>
+            <span class="visually-hidden">Loading...</span>
+        </div>`
 };
 
 export const LoadFailure = {
@@ -49,5 +58,9 @@ export const LoadFailure = {
             details
         };
     },
-    template: '<div class="alert alert-danger" role="alert"><strong>{{ title }}</strong><div>{{ details }}</div></div>'
+    template: `
+        <div class="alert alert-danger d-flex gap-3" role="alert" data-testid="load-failure">
+            <span class="fa fa-exclamation-triangle mt-1" aria-hidden="true"></span>
+            <div><strong>{{ title }}</strong><div>{{ details }}</div></div>
+        </div>`
 };

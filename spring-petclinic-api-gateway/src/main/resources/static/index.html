@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  Part of Spring PetClinic Microservices, licensed under the Apache License, Version 2.0.
+  Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
+  thesis on AI in software testing (WWSI): UI refresh (title, Bootstrap JS no longer needed, cache-busting version).
+-->
 
 <html lang="en">
 
@@ -11,12 +16,9 @@
 
     <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.png"/>
 
-    <title>PetClinic :: a Spring Framework demonstration</title>
-    <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="/css/petclinic.css"/>
+    <title>PetClinic</title>
+    <link rel="stylesheet" href="/css/petclinic.css?v=ui-refresh-1"/>
     <link rel="stylesheet" href="/webjars/font-awesome/css/font-awesome.min.css">
-
-    <script src="/webjars/bootstrap/js/bootstrap.min.js"></script>
 
     <script type="importmap">
         {
@@ -28,7 +30,7 @@
             }
         }
     </script>
-    <script type="module" src="/scripts/main.js?v=explicit-esm-dependencies"></script>
+    <script type="module" src="/scripts/main.js?v=ui-refresh-1"></script>
 </head>
 
 <body>

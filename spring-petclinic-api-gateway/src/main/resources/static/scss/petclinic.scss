@@ -11,325 +11,497 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- @import "bootstrap";
+/*
+ * Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
+ * thesis on AI in software testing (WWSI): UI refresh. Theme variables are now set BEFORE importing Bootstrap
+ * (previously they were set after the import and had no effect); legacy Bootstrap 3 / AngularJS rules removed;
+ * new layout (light navbar, page header with breadcrumbs, cards, empty states, collapsible chat).
+ * Compile with: ./mvnw -pl spring-petclinic-api-gateway -P css generate-resources
+ */
 
-$icon-font-path:    "../../webjars/bootstrap/fonts/";
+// ---- Theme -------------------------------------------------------------------------------------------
+$spring-green:  #6db33f;   // brand accent (decorative only: 2.6:1 on white, too light for text)
+$clinic-green:  #437c25;   // primary actions and links (5.1:1 on white, WCAG AA)
+$ink:           #1f2937;
+$muted:         #5b6472;   // secondary text (5.6:1 on the page background)
+$surface:       #ffffff;
+$page-bg:       #f6f7f9;
+$line:          #e3e6ea;
 
-$spring-green:      #6db33f;
-$spring-dark-green: #5fa134;
-$spring-brown:      #34302D;
-$spring-grey:       #838789;
-$spring-light-grey: #f1f1f1;
+$primary:                 $clinic-green;
+$success:                 $clinic-green;
+$body-bg:                 $page-bg;
+$body-color:              $ink;
+$secondary-color:         $muted;
+$link-color:              $clinic-green;
+$link-decoration:         none;
+$link-hover-decoration:   underline;
+$border-color:            $line;
+$border-radius:           .5rem;
+$border-radius-lg:        .75rem;
+$font-family-sans-serif:  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-weight:    600;
+$card-border-color:       $line;
+$card-bg:                 $surface;
+$table-bg:                transparent;
+$input-bg:                $surface;
+$form-select-bg:          $surface;
+$card-cap-bg:             $surface;
+$breadcrumb-margin-bottom: .25rem;
+$breadcrumb-divider-color: $muted;
+$breadcrumb-active-color:  $muted;
+$input-btn-focus-color-opacity: .35;
+$table-cell-padding-y:    .75rem;
 
-$chatbox-bg-color: #f1f1f1;
-$chatbox-header-bg-color: #075E54;
-$chatbox-header-text-color: white;
-$chatbox-height: 400px;
-$chatbox-border-radius: 10px;
-$chatbox-box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-$chatbox-bubble-user-bg-color: #dcf8c6;
-$chatbox-bubble-bot-bg-color: #ffffff;
-$chatbox-bubble-border-color: #e1e1e1;
-$chatbox-footer-bg-color: #f9f9f9;
-$chatbox-input-border-color: #ccc;
-$chatbox-button-bg-color: #075E54;
-$chatbox-button-hover-bg-color: #128C7E;
+@import "bootstrap";
 
-$body-bg:                           $spring-light-grey;
-$text-color:                        $spring-brown;
-$link-color:                        $spring-dark-green;
-$link-hover-color:                  $spring-dark-green;
-
-$navbar-default-link-color:         $spring-light-grey;
-$navbar-default-link-active-color:  $spring-light-grey;
-$navbar-default-link-hover-color:   $spring-light-grey;
-$navbar-default-link-hover-bg:      $spring-green;
-$navbar-default-toggle-icon-bar-bg: $spring-light-grey;
-$navbar-default-toggle-hover-bg:    transparent;
-$navbar-default-link-active-bg:     $spring-green;
-
-$border-radius-base:             0;
-$border-radius-large:            0;
-$border-radius-small:            0;
-
-$nav-tabs-active-link-hover-color:        $spring-light-grey;
-$nav-tabs-active-link-hover-bg:           $spring-brown;
-$nav-tabs-active-link-hover-border-color: $spring-brown;
-$nav-tabs-border-color:                   $spring-brown;
-
-$pagination-active-bg:                    $spring-brown;
-$pagination-active-border:                $spring-green;
-$table-border-color:                      $spring-brown;
-
-.table > thead > tr > th {
-  background-color: lighten($spring-brown, 3%);
-  color: $spring-light-grey;
+// ---- Layout ------------------------------------------------------------------------------------------
+html, body {
+  height: 100%;
 }
 
-.table-filter {
-  background-color: $spring-brown;
-  padding: 9px 12px;
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-.nav > li > a {
-  color: $spring-grey;
+.app-main {
+  flex: 1 0 auto;
+  padding-top: 1.75rem;
+  padding-bottom: 3rem;
 }
 
-.btn-primary {
-  margin-top: 12px;
-  border-width: 2px;
-  transition: border 0.15s;
-  color: $spring-light-grey;
-  background: $spring-brown;
-  border-color: $spring-green;
-  -webkit-transition: border 0.15s;
-  -moz-transition: border 0.15s;
-  -o-transition: border 0.15s;
-  -ms-transition: border 0.15s;
+// ---- Navigation --------------------------------------------------------------------------------------
+.app-navbar {
+  background: $surface;
+  border-bottom: 1px solid $line;
+  box-shadow: inset 0 3px 0 $spring-green;
 
-  &:hover,
-  &:focus,
-  &:active,
-  &.active,
-  .open .dropdown-toggle {
-    background-color: $spring-brown;
-    border-color: $spring-brown;
+  .container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4rem;
   }
 }
 
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: $ink;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-right: auto;
 
-.container .text-muted {
-  margin: 20px 0;
+  &:hover {
+    color: $ink;
+    text-decoration: none;
+  }
 }
 
-code {
-  font-size: 80%;
-}
-
-.xd-container {
-  margin-top: 40px;
-  margin-bottom: 100px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-h1 {
-  margin-bottom: 15px
-}
-
-.index-page--subtitle {
-  font-size: 16px;
-  line-height: 24px;
-  margin: 0 0 30px;
-}
-
-#job-params-modal .modal-dialog {
-  width: 90%;
-  margin-left:auto;
-  margin-right:auto;
-}
-
-[ng-cloak].splash {
-  display: block !important;
-}
-[ng-cloak] {
-  display: none;
-}
-
-.splash {
+.app-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
   background: $spring-green;
-  color: $spring-brown;
-  display: none;
+  color: $surface;
+  font-size: 1.1rem;
 }
 
-.error-page {
-  margin-top: 100px;
+.app-nav {
+  display: flex;
+  gap: .25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .5rem .75rem;
+    border-radius: $border-radius;
+    color: $muted;
+    font-weight: 500;
+
+    &:hover {
+      color: $ink;
+      background: $page-bg;
+      text-decoration: none;
+    }
+
+    &.active {
+      color: $clinic-green;
+      background: rgba($spring-green, .12);
+    }
+  }
+}
+
+// ---- Page header -------------------------------------------------------------------------------------
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: 1.75rem;
+    margin: 0;
+  }
+
+  .page-subtitle {
+    color: $muted;
+    margin: .25rem 0 0;
+  }
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+// ---- Cards, lists, details ---------------------------------------------------------------------------
+.card {
+  box-shadow: 0 1px 2px rgba($ink, .04);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0 1rem;
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .6rem 1.5rem;
+  margin: 0;
+
+  dt {
+    color: $muted;
+    font-weight: 500;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.entity-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgba($spring-green, .15);
+  color: $clinic-green;
+  font-weight: 700;
+}
+
+.pet-card .card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 1rem 1.25rem;
+}
+
+.pet-meta {
+  color: $muted;
+  font-size: .925rem;
+}
+
+.visit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1rem;
+    padding: .75rem 1.25rem;
+    border-top: 1px solid $line;
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+}
+
+.visit-date {
+  color: $muted;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.visit-description {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.empty-state {
+  padding: 2rem 1.25rem;
   text-align: center;
+  color: $muted;
+
+  .fa {
+    display: block;
+    font-size: 1.75rem;
+    margin-bottom: .5rem;
+    color: rgba($muted, .6);
+  }
 }
 
-.error-page .error-title {
-  font-size: 24px;
-  line-height: 24px;
-  margin: 30px 0 0;
-}
-
-table td {
-  vertical-align: middle;
-}
-
-table td .progress {
+.table {
   margin-bottom: 0;
+
+  th {
+    color: $muted;
+    font-weight: 500;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
 }
 
-table td.action-column {
-  width: 1px;
+.owner-name-link {
+  font-weight: 600;
 }
 
-.help-block {
-  color: lighten($text-color, 50%); // lighten the text some for contrast
+.tabular {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.xd-containers {
-  font-size: 15px;
+.badge-specialty {
+  background: rgba($spring-green, .15);
+  color: darken($clinic-green, 6%);
+  font-weight: 500;
 }
 
-.cluster-view > table td {
-  vertical-align: top;
+// ---- Home --------------------------------------------------------------------------------------------
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $border-radius-lg;
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  p {
+    color: $muted;
+    max-width: 34rem;
+    margin: .5rem 0 0;
+  }
+
+  img {
+    width: 16rem;
+    max-width: 40%;
+    margin-left: auto;
+  }
 }
 
-.cluster-view .label, .cluster-view .column-block {
-  display: block;
+.action-tile {
+  display: flex;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.25rem;
+  color: $ink;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $border-radius-lg;
+  transition: border-color .15s, box-shadow .15s;
+
+  &:hover, &:focus-visible {
+    color: $ink;
+    text-decoration: none;
+    border-color: $spring-green;
+    box-shadow: 0 4px 14px rgba($ink, .08);
+  }
+
+  .tile-title {
+    display: block;
+    font-weight: 600;
+  }
+
+  .tile-text {
+    display: block;
+    color: $muted;
+    font-size: .925rem;
+  }
 }
 
-.cluster-view .input-group-addon {
-  width: 0%;
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.cluster-view {
-  margin-bottom: 0;
+.stat-label {
+  color: $muted;
 }
 
-.container-details-table th {
-  background-color: lighten($spring-brown, 3%);
-  color: $spring-light-grey;
+// ---- Forms -------------------------------------------------------------------------------------------
+.form-card {
+  max-width: 40rem;
 }
 
-.status-help-content-table td {
-  color: $spring-brown;
+.form-label {
+  font-weight: 500;
 }
 
-.logo {
-  width: 200px;
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.5rem;
 }
 
-.myspinner {
-  animation-name: spinner;
-  animation-duration: 2s;
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
-
-  -webkit-transform-origin: 49% 50%;
-  -webkit-animation-name: spinner;
-  -webkit-animation-duration: 2s;
-  -webkit-animation-iteration-count: infinite;
-  -webkit-animation-timing-function: linear;
+.required-mark {
+  color: $danger;
+  margin-left: .15rem;
 }
 
-hr {
-  border-top: 1px dotted $spring-brown;
+// ---- Footer ------------------------------------------------------------------------------------------
+.app-footer {
+  flex-shrink: 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid $line;
+  background: $surface;
+  color: $muted;
+  font-size: .875rem;
 }
 
-/* Chatbox container */
+// ---- Chat (genai-service; shown only when the service is available) ------------------------------------
 .chatbox {
   position: fixed;
-  bottom: 10px;
-  right: 10px;
-  width: 300px;
-  background-color: $chatbox-bg-color;
-  border-radius: $chatbox-border-radius;
-  box-shadow: $chatbox-box-shadow;
-  display: flex;
-  flex-direction: column;
-  
-  &.minimized {
-    .chatbox-content {
-      height: 40px; /* Height when minimized (header only) */
-    }
-    .chatbox-messages,
-    .chatbox-footer {
-      display: none;
-    }
-  }
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1030;
+  width: 22rem;
+  max-width: calc(100vw - 2rem);
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 10px 30px rgba($ink, .15);
+  overflow: hidden;
 }
 
-/* Header styling */
+.chatbox.minimized {
+  width: auto;
+  border-radius: 2rem;
+}
+
 .chatbox-header {
-  background-color: $chatbox-header-bg-color;
-  color: $chatbox-header-text-color;
-  padding: 10px;
-  text-align: center;
-  border-top-left-radius: $chatbox-border-radius;
-  border-top-right-radius: $chatbox-border-radius;
-  cursor: pointer;
-}
-
-/* Chatbox content styling */
-.chatbox-content {
   display: flex;
-  flex-direction: column;
-  height: $chatbox-height; /* Adjust to desired height */
-  overflow: hidden; /* Hide overflow to make it scrollable */
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  padding: .65rem 1rem;
+  border: 0;
+  background: $clinic-green;
+  color: $surface;
+  font-weight: 600;
 }
 
 .chatbox-messages {
-  flex-grow: 1;
-  overflow-y: auto; /* Allows vertical scrolling */
-  padding: 10px;
+  height: 18rem;
+  padding: .75rem;
+  overflow-y: auto;
+  background: $page-bg;
 }
 
-/* Chat bubbles styling */
 .chat-bubble {
-  max-width: 80%;
-  padding: 10px;
-  border-radius: 20px;
-  margin-bottom: 10px;
-  position: relative;
-  word-wrap: break-word;
-  font-size: 14px;
+  max-width: 85%;
+  margin-bottom: .5rem;
+  padding: .5rem .75rem;
+  border-radius: $border-radius-lg;
+  background: $surface;
+  border: 1px solid $line;
 
-  strong {
-    font-weight: bold;
-  }
-  
-  em {
-    font-style: italic;
+  p:last-child {
+    margin-bottom: 0;
   }
 
   &.user {
-    background-color: $chatbox-bubble-user-bg-color; /* WhatsApp-style light green */
     margin-left: auto;
-    text-align: right;
-    border-bottom-right-radius: 0;
-  }
-
-  &.bot {
-    background-color: $chatbox-bubble-bot-bg-color;
-    margin-right: auto;
-    text-align: left;
-    border-bottom-left-radius: 0;
-    border: 1px solid $chatbox-bubble-border-color;
+    background: rgba($spring-green, .18);
+    border-color: transparent;
   }
 }
 
-/* Input field and button */
 .chatbox-footer {
-  padding: 10px;
-  background-color: $chatbox-footer-bg-color;
   display: flex;
+  gap: .5rem;
+  padding: .5rem;
+  border-top: 1px solid $line;
 }
 
-.chatbox-footer input {
-  flex-grow: 1;
-  padding: 10px;
-  border-radius: 20px;
-  border: 1px solid $chatbox-input-border-color;
-  margin-right: 10px;
-  outline: none;
-}
+// ---- Small screens -----------------------------------------------------------------------------------
+@include media-breakpoint-down(md) {
+  .app-main {
+    padding-top: 1.25rem;
+  }
 
-.chatbox-footer button {
-  background-color: $chatbox-button-bg-color;
-  color: white;
-  border: none;
-  padding: 10px;
-  border-radius: 50%;
-  cursor: pointer;
+  .app-brand-text {
+    display: none;
+  }
 
-  &:hover {
-    background-color: $chatbox-button-hover-bg-color;
+  .app-nav a {
+    padding: .5rem .6rem;
+
+    .fa {
+      display: none;
+    }
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .home-hero {
+    padding: 1.5rem;
+
+    img {
+      display: none;
+    }
+  }
+
+  .visit-list li {
+    grid-template-columns: 1fr;
+    gap: .25rem;
+  }
+
+  .detail-list {
+    grid-template-columns: 1fr;
+    gap: .1rem;
+
+    dd {
+      margin-bottom: .6rem;
+    }
   }
 }
-
-@import "typography.scss";
-@import "header.scss";
-@import "responsive.scss";

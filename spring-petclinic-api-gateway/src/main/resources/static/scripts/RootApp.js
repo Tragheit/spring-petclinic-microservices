@@ -1,26 +1,20 @@
-import { clearError, errorState } from './state/errors.js';
-
+/*
+ * Part of Spring PetClinic Microservices, licensed under the Apache License, Version 2.0.
+ * Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
+ * thesis on AI in software testing (WWSI): UI refresh (app shell layout; API errors are now shown inside
+ * the form that caused them, see components/ErrorAlert.js).
+ */
 export const RootApp = {
-    setup() {
-        return {
-            errorState,
-            clearError
-        };
-    },
     template: `
-        <div>
+        <div class="app-shell">
+            <a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>
             <navigation-bar></navigation-bar>
-            <main class="container-fluid">
-                <div class="container xd-container">
-                    <div v-if="errorState.message" class="alert alert-danger alert-dismissible" role="alert">
-                        <button type="button" class="btn-close" aria-label="Close" @click="clearError"></button>
-                        <div>{{ errorState.message }}</div>
-                        <ul v-if="errorState.details.length"><li v-for="detail in errorState.details" :key="detail">{{ detail }}</li></ul>
-                    </div>
+            <main id="main-content" class="app-main">
+                <div class="container">
                     <router-view></router-view>
                 </div>
             </main>
-            <chat-box></chat-box>
             <app-footer></app-footer>
+            <chat-box></chat-box>
         </div>`
 };

@@ -24,6 +24,7 @@ and license notices are retained, and every modified file carries a notice descr
 | `baseline-pitest` | Added this section | `README.md` |
 | `baseline-pitest` | Vendored the configuration repository (pinned commit) and serve it with the Config Server `native` profile | `config/`, `docker-compose.yml` |
 | `baseline-pitest` | Docker Compose: image prefix `${IMAGE_PREFIX:-springcommunity}`; genai, tracing, admin, Grafana and Prometheus moved to the opt-in `extras` profile | `docker-compose.yml` |
+| `baseline-pitest` (from `ui-refresh`) | Frontend refresh: theme applied correctly, new layout and navigation, breadcrumbs, owner page with pet cards, visit page with pet context, empty states, "page not found" view, opt-in chat, accessible labels and `data-testid` attributes (see below). Frontend only: no Java, API or data changes | `spring-petclinic-api-gateway/src/main/resources/static/` (`index.html`, `scss/petclinic.scss`, `css/petclinic.css`, `scripts/`) |
 
 Running the core stack with Docker in this fork:
 
@@ -32,6 +33,33 @@ Running the core stack with Docker in this fork:
 IMAGE_PREFIX=myprefix docker compose up -d                    # config, discovery, customers, visits, vets, api-gateway
 IMAGE_PREFIX=myprefix docker compose --profile extras up -d   # additionally genai, tracing, admin, grafana, prometheus
 ```
+
+### Frontend (UI) in this fork
+
+The frontend is served by the API Gateway from `spring-petclinic-api-gateway/src/main/resources/static/`:
+Vue 3 and Vue Router as ES modules without a build step (`scripts/`), Bootstrap 5 compiled from
+`scss/petclinic.scss` into `css/petclinic.css`. After changing the SCSS, regenerate the CSS with
+`./mvnw -pl spring-petclinic-api-gateway -P css generate-resources` and commit both files.
+
+- `scripts/pages/`: one component per route (`router.js`); `scripts/components/`: shared parts
+  (`page-header` with breadcrumbs, `empty-state`, `error-alert` for API errors inside a form, loading and failure states).
+- `scripts/api/client.js`: all HTTP calls (timeout, cancellation, error payloads).
+- The chat assistant (genai-service, opt-in `extras` profile) is hidden by default; open any page with `?chat=on`
+  to enable it in that browser (`?chat=off` to disable).
+
+**Test ids.** Every interactive element and every element a test needs to read has an accessible name (labels,
+button text, `aria-label`) **and** a `data-testid` attribute. Convention:
+
+| Rule | Examples |
+|---|---|
+| kebab-case, `<entity>-<element>`; form fields end with `-input` / `-select`, buttons and links with `-button` / `-submit` / `-cancel` / `-link` | `owner-search-input`, `pet-type-select`, `owner-add-button`, `visit-submit`, `pet-cancel` |
+| repeated items: one test id for the item plus a `data-<entity>-id` attribute with the record id (never a position) | `data-testid="owner-row" data-owner-id="6"`, `pet-card` + `data-pet-id`, `visit-item` + `data-visit-id`, `vet-card` + `data-vet-id` |
+| values inside an item reuse the same names in every view | `pet-name`, `pet-summary`, `visit-date`, `visit-description`, `vet-name`, `vet-specialty` |
+| page-level elements | `page-title`, `breadcrumbs`, `form-error`, `loading`, `load-failure`, `not-found`, `<list>-empty` (e.g. `pets-empty`, `visits-empty`) |
+| navigation | `nav-home`, `nav-owners`, `nav-vets` |
+| no test ids on purely presentational elements (layout wrappers, icons) | |
+
+New UI elements should follow the same convention.
 
 ## Starting services locally without Docker
 
