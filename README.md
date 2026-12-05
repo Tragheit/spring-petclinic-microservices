@@ -15,6 +15,7 @@ Spring Boot Admin, Chaos Monkey for Spring Boot,  and the Eureka Service Discove
 
 This fork ([Tragheit/spring-petclinic-microservices](https://github.com/Tragheit/spring-petclinic-microservices))
 is used as the research object of a master's thesis on AI in software development and testing (WWSI).
+The modifications listed below are by Robert Lewandowski, the author of the thesis.
 The original work is licensed under the [Apache License, Version 2.0](LICENSE); all original copyright
 and license notices are retained, and every modified file carries a notice describing the change.
 
