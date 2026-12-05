@@ -11,6 +11,18 @@ Spring Boot Admin, Chaos Monkey for Spring Boot,  and the Eureka Service Discove
 
 [![Open in Codeanywhere](https://codeanywhere.com/img/open-in-codeanywhere-btn.svg)](https://app.codeanywhere.com/#https://github.com/spring-petclinic/spring-petclinic-microservices)
 
+## Modifications in this fork
+
+This fork ([Tragheit/spring-petclinic-microservices](https://github.com/Tragheit/spring-petclinic-microservices))
+is used as the research object of a master's thesis on AI in software development and testing (WWSI).
+The original work is licensed under the [Apache License, Version 2.0](LICENSE); all original copyright
+and license notices are retained, and every modified file carries a notice describing the change.
+
+| Branch | Change | Files |
+|---|---|---|
+| `baseline-pitest` | Added PIT mutation testing (pitest-maven 1.30.1, pitest-junit5-plugin 1.2.3) | `spring-petclinic-{api-gateway,customers-service,vets-service,visits-service}/pom.xml` |
+| `baseline-pitest` | Added this section | `README.md` |
+
 ## Starting services locally without Docker
 
 Every microservice is a Spring Boot application and can be started locally using IDE or `../mvnw spring-boot:run` command.
