@@ -1,6 +1,6 @@
 /*
  * Part of Spring PetClinic Microservices, licensed under the Apache License, Version 2.0.
- * Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
+ * Modified 2026-12-05 by Robert Lewandowski (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
  * thesis on AI in software testing (WWSI): UI refresh. Page header and breadcrumbs, labels above fields,
  * specific button names, "Cancel", API errors inside the form, data-testid; after registering, the new
  * owner's page opens. Field rules (required, telephone pattern) and API calls unchanged.

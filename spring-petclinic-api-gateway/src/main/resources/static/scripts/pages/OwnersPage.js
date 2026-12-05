@@ -1,6 +1,6 @@
 /*
  * Part of Spring PetClinic Microservices, licensed under the Apache License, Version 2.0.
- * Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
+ * Modified 2026-12-05 by Robert Lewandowski (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
  * thesis on AI in software testing (WWSI): UI refresh. Page header with "Add owner", search with result count
  * and empty state, readable phone numbers, compact rows on phones; data-testid. Search logic unchanged
  * (matches any owner field, including pet names).

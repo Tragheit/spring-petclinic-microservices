@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Tragheit (github.com/Tragheit/spring-petclinic-microservices)
+ * Copyright 2026 Robert Lewandowski (fork: github.com/Tragheit/spring-petclinic-microservices)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.

@@ -1,6 +1,6 @@
 /*
  * Part of Spring PetClinic Microservices, licensed under the Apache License, Version 2.0.
- * Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
+ * Modified 2026-12-05 by Robert Lewandowski (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
  * thesis on AI in software testing (WWSI): UI refresh. Dates from the API ("2010-09-07" or
  * "2010-09-07T00:00:00.000Z") are read as calendar dates (no time-zone shift); readable format "Sep 7, 2010";
  * age of a pet.

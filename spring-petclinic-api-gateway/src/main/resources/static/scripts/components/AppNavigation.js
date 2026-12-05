@@ -1,6 +1,6 @@
 /*
  * Part of Spring PetClinic Microservices, licensed under the Apache License, Version 2.0.
- * Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
+ * Modified 2026-12-05 by Robert Lewandowski (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
  * thesis on AI in software testing (WWSI): UI refresh (light navigation bar without a collapsed menu, so all
  * links are visible on phones too; "Owners" stays active on every owner, pet and visit page; data-testid).
  */

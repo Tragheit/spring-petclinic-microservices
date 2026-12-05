@@ -1,6 +1,6 @@
 /*
  * Part of Spring PetClinic Microservices, licensed under the Apache License, Version 2.0.
- * Modified 2026-12-05 by Tragheit (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
+ * Modified 2026-12-05 by Robert Lewandowski (fork: github.com/Tragheit/spring-petclinic-microservices) for a master's
  * thesis on AI in software testing (WWSI): UI refresh. The page now says which pet and owner the visit is for
  * (read from the existing owner endpoint, display only), form and visit history side by side, "Cancel",
  * API errors inside the form, data-testid. The visit request (date, description) is unchanged.
